@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Detect Disease | SoulVedix</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{
+    box-sizing:border-box;
+    font-family:"Segoe UI", Tahoma, Arial, sans-serif;
+    margin:0;
+    padding:0;
+}
+body{
+    background:#eefaf8;
+}
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 40px;
+    background:#eefaf8;
+    border-bottom:1px solid #d9f0ec;
+}
+header h1{
+    color:#0b7f76;
+    font-size:28px;
+}
+header a{
+    text-decoration:none;
+    color:white;
+    background:#1bb5a7;
+    padding:8px 16px;
+    border-radius:12px;
+    font-weight:600;
+}
+header a:hover{
+    background:#159a8d;
+}
+/* MAIN CONTAINER */
+.container{
+    max-width:1000px;
+    margin:30px auto;
+    background:#fff;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+}
+/* LEFT AND RIGHT */
+.left, .right{
+    flex:1;
+    min-width:300px;
+}
+/* HEADINGS */
+h2{
+    color:#1bb5a7;
+    margin-bottom:10px;
+}
+p{
+    color:#555;
+    margin-bottom:10px;
+}
+/* INPUTS */
+textarea, input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+textarea{
+    height:120px;
+    resize:none;
+}
+button{
+    margin-top:15px;
+    padding:14px;
+    width:100%;
+    background:#1bb5a7;
+    border:none;
+    border-radius:12px;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+button:hover{
+    background:#159a8d;
+}
+/* RESULT CARDS */
+.result{
+    display:none;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+.result-card{
+    background:#f3fbfa;
+    border-left:6px solid #1bb5a7;
+    padding:18px 20px;
+    border-radius:14px;
+}
+.result-card h3{
+    color:#0b7f76;
+    margin-bottom:8px;
+}
+.result-card ul{
+    padding-left:20px;
+}
+/* RESPONSIVE */
+@media(max-width:800px){
+    .container{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header>
+    <h1>SoulVedix</h1>
+    <a href="index.html">← Back to Home</a>
+</header>
+<!-- MAIN CONTAINER -->
+<div class="container"><!-- LEFT: INPUT -->
+    <div class="left">
+        <h2>Detect Disease</h2>
+        <p>Enter your symptoms and age to detect possible disease and get guidance.</p>
+<textarea id="symptoms" placeholder="Example: fever, cough, headache"></textarea>
+        <input type="number" id="age" placeholder="Enter Age">
+        <button onclick="detectDisease()">Detect Disease</button>
+    </div>
+<!-- RIGHT: RESULTS -->
+    <div class="right">
+        <div class="result" id="result">
+<div class="result-card">
+                <h3 id="disease"></h3>
+            </div><div class="result-card">
+                <h3>Solution</h3>
+                <p id="solution"></p>
+            </div>
+<div class="result-card">
+                <h3>Home Remedies</h3>
+                <ul id="remedies"></ul>
+            </div>
+<div class="result-card">
+                <h3>Suggested Medicine</h3>
+                <p id="medicine"></p>
+            </div>
+ </div>
+    </div>
+</div>
+<script>
+function detectDisease(){
+    let symptoms = document.getElementById("symptoms").value.toLowerCase();
+    let result = document.getElementById("result");
+let disease="", solution="", medicine="";
+    let remedies=[];
+if(symptoms.includes("fever") && symptoms.includes("cold")){
+        disease="Common Cold & Fever";
+        solution="Take proper rest, drink fluids, and avoid cold exposure.";
+        medicine="Paracetamol (as advised)";
+        remedies=["Warm water", "Steam inhalation", "Ginger tea"];
+    }
+    else if(symptoms.includes("cough")){
+        disease="Cough / Throat Infection";
+        solution="Avoid cold drinks and rest your voice.";
+        medicine="Cough syrup (doctor advice)";
+        remedies=["Honey with pepper", "Tulsi tea", "Salt water gargle"];
+    }
+    else if(symptoms.includes("headache")){
+        disease="Headache / Migraine";
+        solution="Reduce screen time and get enough sleep.";
+        medicine="Pain reliever (Paracetamol)";
+        remedies=["Head massage", "Hydration", "Rest in dark room"];
+    }
+   else if(symptoms.includes("stomach")){
+        disease="Stomach Infection";
+        solution="Eat light food and stay hydrated.";
+        medicine="ORS / Antacid";
+        remedies=["Jeera water", "Banana & rice", "Coconut water"];
+    }
+    else{
+        disease="Unable to Detect Clearly";
+        solution="Please consult a healthcare professional.";
+        medicine="Doctor consultation required";
+        remedies=["Adequate rest", "Hydration"];
+    }
+document.getElementById("disease").innerText="Detected Disease: "+disease;
+    document.getElementById("solution").innerText=solution;
+    document.getElementById("medicine").innerText=medicine;
+let list=document.getElementById("remedies");
+    list.innerHTML="";
+    remedies.forEach(r=>{
+        let li=document.createElement("li");
+        li.innerText=r;
+        list.appendChild(li);
+    });
+result.style.display="flex";
+}
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emergency | SoulVedix</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:"Segoe UI", Tahoma, Arial, sans-serif;
+    margin:0;
+    padding:0;
+}
+body{
+    background:#eefaf8;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 40px;
+    background:#eefaf8;
+    border-bottom:1px solid #d9f0ec;
+}
+header h1{
+    color:#e53935;
+    font-size:26px;
+}
+header a{
+    text-decoration:none;
+    background:#1bb5a7;
+    color:white;
+    padding:8px 16px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+/* MAIN CONTAINER */
+.container{
+    max-width:1400px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+/* CARD */
+.card{
+    background:#fff;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 6px 14px rgba(0,0,0,0.06);
+    border-top:6px solid #e53935;
+}
+.card h3{
+    color:#e53935;
+    margin-bottom:14px;
+    font-size:19px;
+}
+.card h4{
+    margin:10px 0 6px;
+    color:#333;
+    font-size:14px;
+}
+.card ul{
+    padding-left:18px;
+}
+.card li{
+    margin-bottom:7px;
+    font-size:13.5px;
+    color:#555;
+}
+.call{
+    display:block;
+    margin-top:14px;
+    background:#e53935;
+    color:white;
+    text-align:center;
+    padding:10px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .grid{ grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:600px){
+    .grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Emergency Services</h1>
+    <a href="index.html">← Back to Home</a>
+</header>
+
+<div class="container">
+<div class="grid">
+
+    <!-- CONTAINER 1 -->
+    <div class="card">
+        <h3>📞 Emergency Contacts</h3>
+
+        <h4>Medical & Safety</h4>
+        <ul>
+            <li>🚑 Ambulance – 108</li>
+            <li>🏥 Medical Emergency – 112</li>
+            <li>🚓 Police – 100</li>
+            <li>🔥 Fire – 101</li>
+        </ul>
+
+        <h4>Special Helplines</h4>
+        <ul>
+            <li>👩 Women Helpline – 181</li>
+            <li>🧒 Child Helpline – 1098</li>
+            <li>🧠 Mental Health – 14416</li>
+            <li>☠ Poison Control – 1800-116-117</li>
+        </ul>
+
+        <h4>Disaster Help</h4>
+        <ul>
+            <li>Flood / Cyclone – 1078</li>
+            <li>Earthquake Assistance – Local Disaster Cell</li>
+        </ul>
+
+        <a href="tel:108" class="call">Call Ambulance Now</a>
+    </div>
+
+    <!-- CONTAINER 2 -->
+    <div class="card">
+        <h3>🩹 First Aid Instructions</h3>
+
+        <h4>Injuries</h4>
+        <ul>
+            <li>🩸 Severe bleeding → Apply pressure & elevate</li>
+            <li>🔥 Burns → Cool with water for 20 minutes</li>
+            <li>🤕 Head injury → Keep person still</li>
+            <li>🦴 Fracture → Immobilize with splint</li>
+        </ul>
+
+        <h4>Medical Conditions</h4>
+        <ul>
+            <li>😵 Fainting → Lay flat, loosen clothing</li>
+            <li>🤧 Asthma → Use inhaler if available</li>
+            <li>💓 Heart attack → Give aspirin if conscious</li>
+            <li>⚡ Electric shock → Cut power source first</li>
+        </ul>
+    </div>
+
+    <!-- CONTAINER 3 -->
+    <div class="card">
+        <h3>⚡ Immediate Emergency Solutions</h3>
+
+        <h4>Life-Threatening Situations</h4>
+        <ul>
+            <li>Chest pain → Call emergency immediately</li>
+            <li>Breathing difficulty → Sit upright</li>
+            <li>Stroke → FAST rule (Face, Arm, Speech, Time)</li>
+            <li>Severe allergy → Use EpiPen if available</li>
+        </ul>
+
+        <h4>Common Emergencies</h4>
+        <ul>
+            <li>High fever → Cold sponging & fluids</li>
+            <li>Food poisoning → ORS & hydration</li>
+            <li>Snake bite → Keep limb still & below heart</li>
+            <li>Poison ingestion → Do NOT induce vomiting</li>
+        </ul>
+
+        <h4>What NOT To Do</h4>
+        <ul>
+            <li>Do not give food to unconscious person</li>
+            <li>Do not move spinal injury victim</li>
+        </ul>
+    </div>
+
+</div>
+</div>
+
+</body>
+</html>
+

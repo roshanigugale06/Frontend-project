@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Health Schedule | SoulVedix</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #eefaf8;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: #eefaf8;
+    border-bottom: 1px solid #d9f0ec;
+}
+
+header h1 {
+    color: #0b7f76;
+    font-size: 28px;
+}
+
+header a {
+    text-decoration: none;
+    color: white;
+    background: #1bb5a7;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+header a:hover {
+    background: #159a8d;
+}
+
+/* NAVBAR */
+nav {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+}
+
+nav a.emergency {
+    color: #e53935;
+    font-weight: 600;
+}
+
+nav a.logout {
+    color: #e53935;
+}
+
+nav a:hover {
+    background: #d9f0ec;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* GRID CARDS - 2 ROWS */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+    gap: 25px;
+    margin-top: 20px;
+}
+
+/* CARD STYLE */
+.card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+.card .icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    margin: 10px 0 8px;
+    font-size: 18px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* CARD COLORS */
+.routine { border-color: #43a047; }
+.reminder { border-color: #f9a825; }
+.exercise { border-color: #1e88e5; }
+.meditation { border-color: #5e35b1; }
+
+.routine h3 { color: #43a047; }
+.reminder h3 { color: #f9a825; }
+.exercise h3 { color: #1e88e5; }
+.meditation h3 { color: #5e35b1; }
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .grid {
+        grid-template-columns: 1fr; /* Stack on mobile */
+    }
+}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header>
+    <h1>SoulVedix</h1>
+    <nav>
+    <a href="routine.html">Routine</a>
+    <a href="reminder.html">Reminder</a>
+    <a href="exercise.html">Exercise</a>
+    <a href="meditation.html">Meditation</a>
+</nav>
+<a href="index.html">← Back to Home</a>
+</header>
+
+<!-- NAVBAR -->
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+    <div class="grid">
+
+        <div class="card routine">
+            <div class="icon">📅</div>
+            <h3>Daily Routine</h3>
+            <p>Plan and track your breakfast, lunch, dinner, sleep, and activities.</p>
+        </div>
+
+        <div class="card reminder">
+            <div class="icon">⏰</div>
+            <h3>Reminders</h3>
+            <p>Set notifications for medicine, meals, and other health activities.</p>
+        </div>
+
+        <div class="card exercise">
+            <div class="icon">💪</div>
+            <h3>Exercise</h3>
+            <p>Add your fitness routines like yoga, jogging, and workouts.</p>
+        </div>
+
+        <div class="card meditation">
+            <div class="icon">🧘‍♂️</div>
+            <h3>Meditation</h3>
+            <p>Track meditation and mindfulness sessions to reduce stress.</p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+
